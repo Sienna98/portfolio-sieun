@@ -1,4 +1,12 @@
 /* eslint-disable react/jsx-key */
+
+const IssueLabel = ({ label }: { label: "문제" | "해결" }) => (
+  <span className="relative inline flex-shrink-0 flex-grow-0 basis-auto w-auto">
+    <span className="z-10 relative font-semibold"> [{label}] </span>
+    <span className="absolute bottom-0 left-0 h-full bg-[#baffda] w-full" />
+  </span>
+);
+
 export const ExperienceList = [
   {
     title: "퍼플아이오",
@@ -6,8 +14,182 @@ export const ExperienceList = [
     team: "프로젝트 개발팀/프론트개발",
     contents: [
       {
+        title: "AI 개발 워크플로우 자동화 — KOP-Workflow (1인 개발 · 전사 확산 중)",
+        date: "2026.02 - 현재",
+        list: [
+          {
+            subTitle: "[프로젝트 개요]",
+            contents: [
+              "Asana · GitLab · Slack · ArgoCD · Google Workspace 5개 도구를 오가며 태스크 1건당 약 1시간이 걸리던 17단계 반복 업무를 Claude Code 플러그인 커맨드 3개로 압축한 개발 워크플로우 자동화 도구",
+              "사내 테크토크에서 아이디어를 얻어 워크샵 당일 약 4시간 만에 v1을 완성하고, 파트원 실사용 피드백을 반영하며 v3.4.0(전사 확산 아키텍처)까지 단독 개발·운영 중",
+            ],
+          },
+          {
+            subTitle: "[주요 업무]",
+            contents: [
+              "커맨드 설계 : /my → /setup-asana → /analyze → /build → /done → /merge(+ /fix) 로 이어지는 태스크 라이프사이클을 자연어 스펙(.md)으로 정의하고 Auto 모드로 자동 체이닝",
+              "AI 에이전트 품질 설계 : 14단계 셀프 코드리뷰, AI 리뷰봇 댓글 3단계 분류(자동 수정/사용자 확인/스킵), 기획서(Google Docs)·Figma 캡처 자동 분석 → 코드 작성, 작업 계획 히스토리 축적으로 유사 사례 재활용",
+              "병렬 작업 구조 : git worktree 기반 태스크별 독립 작업 폴더로 여러 터미널 동시 진행, 멀티 레포(WEB/API/CMS) MR 동시 생성",
+              "파트별 확산 : 프론트오피스 → 버티컬(슬랙 배포봇 · Hybris/Jenkins · 11개 사이트) → 백오피스(team-config 설계 · 파일럿) 순으로 확산. v3.4.0에서 Core plugin + 팀별 team-pack 분리 아키텍처 설계",
+              "운영/공유 : GitLab CLI 전면 전환, 버전별 Confluence 가이드 자동 업로드, 파트 공유 미팅(2026.02) · 테크토크(2026.03) · 타운홀 발표, 사내 AX 프로젝트 제출(2026.04)",
+              "후속 스킬 : Asana 태스크 트리를 읽어 Playwright로 자동 검증하고 결과를 Asana에 기록하는 /dev-test 스킬 개발(2026.05~) → 회사 스킬 허브(purple-skills) 기여",
+            ],
+          },
+          {
+            subTitle: "[성과]",
+            contents: [
+              "태스크 1건당 비개발 반복 업무 약 80% 절감 (약 60분 → 10~15분), 파트 8명 기준 연 864시간 절감",
+              "커맨드 활용률 92.5%, 사용자 개입 거의 없이 완주하는 완전 자동화 성공률 약 50%",
+              "프론트오피스 스쿼드 10명 전원 상시 사용, 도입 이후 합류한 신규 입사자 5명이 별도 온보딩 없이 즉시 투입",
+              "2026.03 버티컬 파트 확산 → 2026.07 백오피스 파트 파일럿 진행, 2026.04 사내 AX 프로젝트 정식 제출·심사",
+              <a
+                href="/KopWorkflow"
+                className="text-[#969696] border-b border-gray-600"
+              >
+                상세 보기 (Side Project › KOP Workflow)
+              </a>,
+            ],
+          },
+        ],
+        images: [
+          {
+            src: "/images/kop-workflow-2.png",
+            alt: "KOP-Workflow 17단계 → 3커맨드",
+            width: 700,
+            height: 380,
+          },
+        ],
+        skills: [
+          "Claude Code (Plugin / Custom Command / Skill)",
+          "Asana API",
+          "GitLab CLI & API",
+          "Slack Bot",
+          "ArgoCD API",
+          "Google Workspace CLI",
+          "Playwright",
+          "git worktree",
+        ],
+      },
+      {
+        title: "서치앤디스커버리 스쿼드(코오롱몰 운영/개편)",
+        date: "2025.05 - 현재",
+        list: [
+          {
+            subTitle: "[프로젝트 개요]",
+            contents: [
+              "코오롱몰에서 상품 탐색과 구매 전환이 일어나는 영역(상품 상세, 세일, 브랜드관, 하단 탭바)의 운영과 개편을 담당",
+              "2026년부터는 직접 만든 KOP-Workflow로 셋업 → 개발 → 리뷰 → 배포 → QA를 수행하며 대형 개편과 상시 운영을 병행",
+            ],
+          },
+          {
+            subTitle: "[주요 업무]",
+            contents: [
+              "상품 상세 개편 (2025.11 - 2026.03) : 투명 헤더 · 메인 이미지 배너 · 옵션/버튼 영역 리팩토링 · 결제 혜택 · 타임딜 · 탭 영역을 전면 개편하고 믹스패널 이벤트 설계. 앱 웹뷰 → SPA 전환 PoC 후 운영 적용, 색상 정보 프리페치 캐싱으로 진입 속도 개선",
+              "세일 개편 (2026.04 - 2026.06) : 세일 전용 GNB + 6개 구좌(타임딜 · 주목 브랜드 · 좋아요 브랜드 할인 · 쿠폰 인기 상품 · AI 기획전 · 전체 세일) + 타임딜 베스트 상세를 프론트(kop-bx)와 CMS(kop-bx-cms) 양쪽에서 설계 · 구현 · QA · 운영 반영 (커밋 238건)",
+              "모바일 이중탭바 + 전역 플로팅 탑버튼 (2026.07 - 2026.08) : 하단 탭바를 이중탭바(morph) 구조로 개편하고, 페이지마다 제각각이던 플로팅 탑버튼을 전수조사해 공통 컴포넌트로 통합. 앱 파트의 RN 네이티브 탭바 전환에 맞춰 앱/웹 노출 분기 처리",
+              "믹스패널 이벤트 체계 (2025.07 - 2025.12) : 세일 · 상품 상세 · 브랜드관 이벤트 수집, 그로스팀 택소노미 정합, 주문 완료 할인항목별 속성 수집",
+              "테스트 도입 (2025.01 - 2026.02) : 앱 버전 체크 유틸 단위 테스트, 비회원 바로구매/장바구니 구매 Playwright E2E 테스트와 작성 가이드 제작, v2 전체 플로우 검증",
+              "CMS 운영 편의 기능 확장 : 룩북형 이미지 카탈로그, 매거진 텍스트 타입, 상단 배너 텍스트형, 상품 리스트 다중 선택 이동, 슬라이드 템플릿 더보기 설정, 미리보기 컴포넌트 분리",
+              "장애/UX 안정화 : API 타임아웃 조정 + Pull to Refresh 페이지별 제어, 500 에러 페이지 재시도 개선, 헬리녹스웨어 브랜드관 전략 탭 긴급 대응, 엠블럼 우선순위 정리",
+            ],
+          },
+          {
+            subTitle: "[성과]",
+            contents: [
+              "2025.01 - 2026.10 머지된 MR 398건 (kop-bx 274 · kop-bx-api 59 · kop-bx-cms 65)",
+              "세일 개편 운영 배포 직후 회귀 이슈 6건을 당일~익일 내 순차 수정하며 서비스 안정성 유지",
+              "상품 상세 SPA 전환 + 캐싱으로 앱 내 상품 상세 진입 시 재조회 제거",
+            ],
+          },
+          {
+            subTitle: "이슈 해결하기",
+            contents: [
+              <div className="leading-6">
+                <IssueLabel label="문제" />
+                <span>
+                  <span className="font-semibold pl-1">
+                    &nbsp;앱 툴바 연타 시 500 에러 + 재시도 무한 실패 :&nbsp;
+                  </span>
+                  앱에서 하단 툴바 탭을 빠르게 전환하면 에러 페이지로 빠지고,
+                  &quot;다시 시도하기&quot;를 눌러도 계속 에러가 재발하는
+                  현상이 있었음. 브라우저에서는 재현되지 않아 원인 파악이
+                  어려웠음.
+                </span>
+              </div>,
+              <div className="leading-6 mt-1.5">
+                <IssueLabel label="해결" />
+                <span>
+                  &nbsp;Pull to Refresh 제어 코드에서 옵셔널 체이닝이 앱 브릿지
+                  객체에만 걸려 있어, 객체는 주입됐지만 하위 UI 모듈이 아직
+                  초기화되지 않은 찰나에 TypeError가 발생하는 것이 근본 원인이었음.
+                  브라우저는 앱 브릿지 자체가 없어 early return 되므로 재현되지
+                  않았던 것. 접근 경로 끝까지 옵셔널 체이닝으로 가드해 준비
+                  전에는 안전하게 no-op 되도록 하고, 재시도 버튼은 React의
+                  reset() 대신 전체 새로고침으로 바꿔 클라이언트 싱글톤
+                  캐시(Apollo/React-Query)까지 초기화되도록 재설계함.
+                </span>
+              </div>,
+              <div className="leading-6 mt-4">
+                <IssueLabel label="문제" />
+                <span>
+                  <span className="font-semibold pl-1">
+                    &nbsp;앱 내 상품 상세 진입 속도 :&nbsp;
+                  </span>
+                  모바일 앱에서 상품 상세로 이동할 때마다 새 웹뷰가 뜨는 구조라
+                  진입이 느리고, 색상 옵션을 선택할 때마다 추가 조회가 발생함.
+                </span>
+              </div>,
+              <div className="leading-6 mt-1.5">
+                <IssueLabel label="해결" />
+                <span>
+                  &nbsp;action-link 기반 SPA 페이지 전환 PoC를 수행해 테스트 후
+                  운영에 적용. 뒤로가기는 라우터 히스토리 유무에 따라
+                  router.back()과 앱 네비게이션 pop을 분기해 앱 내 이동
+                  정합성을 유지함. 색상 정보는 상세 진입 시 Apollo로 미리
+                  조회·캐싱(PC/MO)해 선택 시 추가 로딩 없이 즉시 반영되도록
+                  개선함.
+                </span>
+              </div>,
+              <div className="leading-6 mt-4">
+                <IssueLabel label="문제" />
+                <span>
+                  <span className="font-semibold pl-1">
+                    &nbsp;로컬 개발 중 모바일 CSS가 통째로 빠지는 현상 :&nbsp;
+                  </span>
+                  모노레포 dev 서버에서 파일을 추가/수정하면 간헐적으로 모바일
+                  뷰만 스타일이 전부 사라지고 하드 리로드로도 복구되지 않았음.
+                </span>
+              </div>,
+              <div className="leading-6 mt-1.5">
+                <IssueLabel label="해결" />
+                <span>
+                  &nbsp;로그를 추적해 Panda CSS watcher · PostCSS(px→vw 변환)
+                  watcher · 복사 watcher 3개가 같은 파일을 트리거로 보고 있어,
+                  vw 변환이 끝나기 전에 복사가 먼저 실행되면 cp가 실패하는 race
+                  condition임을 규명함. 복사 watcher의 트리거를 변환 결과
+                  파일로 분리하고, 백그라운드(&amp;)로 묶여 있던 복사 명령을
+                  순차 실행(&amp;&amp;)으로 바꾸는 개선안을 문서화해 팀에
+                  공유함.
+                </span>
+              </div>,
+            ],
+          },
+        ],
+        skills: [
+          "React",
+          "TypeScript",
+          "Next.js App Router",
+          "Panda CSS",
+          "Apollo / GraphQL",
+          "react-query",
+          "Playwright",
+          "Mixpanel",
+          "Claude Code",
+        ],
+      },
+      {
         title: "전시 스쿼드(운영)",
-        date: "2024.10 - 현재",
+        date: "2024.10 - 2025.04",
         list: [
           {
             subTitle: "[프로젝트 개요]",

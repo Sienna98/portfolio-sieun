@@ -10,6 +10,11 @@ export const menuList = [
     category: "Side Project",
     list: [
       {
+        title: "KOP Workflow",
+        link: "/KopWorkflow",
+        type: "router",
+      },
+      {
         title: "Purple Place",
         link: "/PurplePlace",
         type: "router",

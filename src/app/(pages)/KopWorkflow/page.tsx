@@ -25,22 +25,6 @@ const KopWorkflowPage = () => {
               Claude Code 기반 개발 워크플로우 자동화 플러그인
             </div>
           </div>
-          <button
-            className="flex flex-col items-center gap-2 hover:opacity-60 transition"
-            onClick={() =>
-              window.open("https://kop-workflow.vercel.app", "_blank")
-            }
-          >
-            <img
-              src="/icons/external-link.svg"
-              alt="바로가기"
-              width="20"
-              height="20"
-            />
-            <span className="text-sm text-[#969696] whitespace-nowrap">
-              피치덱
-            </span>
-          </button>
         </motion.div>
         <motion.div variants={commonMotion}>
           <div className="font-medium">

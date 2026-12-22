@@ -11,39 +11,65 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-/** 큰 숫자 + 작은 라벨. 박스 없이 연한 패널 위에 평평하게 */
+/**
+ * 큰 숫자 + 작은 라벨.
+ * panel: 프로젝트별 지표 (연한 초록 패널)
+ * plain: 회사 전체 개요 (배경·테두리 없이 숫자만 크게, 아래 구분선은 섹션 divide가 담당)
+ */
 const StatGrid = ({
   stats,
   size = "md",
+  variant = "panel",
 }: {
   stats: ExperienceStat[];
   size?: "md" | "lg";
+  variant?: "panel" | "plain";
 }) => (
-  <div className="rounded-xl bg-[#f3faf6] px-4 py-4 md:px-6 md:py-5">
+  <div
+    className={
+      variant === "plain"
+        ? "py-2 md:py-3"
+        : "rounded-xl bg-[#f3faf6] px-4 py-4 md:px-6 md:py-5"
+    }
+  >
     <ul
-      className={`grid gap-x-4 gap-y-4 ${
+      className={`grid gap-x-4 gap-y-5 ${
         stats.length >= 4
           ? "grid-cols-2 md:grid-cols-4"
           : stats.length === 3
-          ? "grid-cols-3"
-          : "grid-cols-2"
+            ? "grid-cols-3"
+            : "grid-cols-2"
       }`}
     >
       {stats.map((stat, idx) => (
         <li
           key={idx}
           className={`min-w-0 ${
-            idx !== 0 ? "md:border-l md:border-[#d6eee0] md:pl-4" : ""
+            idx !== 0
+              ? variant === "plain"
+                ? "md:border-l md:border-gray-200 md:pl-5"
+                : "md:border-l md:border-[#d6eee0] md:pl-4"
+              : ""
           }`}
         >
           <div
             className={`font-bold tracking-tight break-keep leading-tight ${
-              size === "lg" ? "text-2xl md:text-[28px]" : "text-xl md:text-2xl"
+              variant === "plain"
+                ? "text-3xl md:text-[36px] text-[#2f9a62]"
+                : size === "lg"
+                  ? "text-2xl md:text-[28px]"
+                  : "text-xl md:text-2xl"
             }`}
           >
             {stat.value}
           </div>
-          <div className="text-xs text-[#555] mt-1 break-keep leading-4">
+          <div
+            className={`mt-1 break-keep leading-4 ${
+              variant === "plain"
+                ? "text-[13px] text-[#444] font-medium"
+                : "text-xs text-[#555]"
+            }`}
+          >
             {stat.label}
           </div>
           {stat.note && (
@@ -107,7 +133,7 @@ const ExperienceCard = ({
 
   return (
     <motion.div
-      className="flex flex-col gap-4"
+      className="flex flex-col gap-4 py-12 first:pt-0 last:pb-0"
       variants={staggerMotion}
       initial="start"
       whileInView="end"
@@ -197,7 +223,7 @@ const ExperienceCard = ({
               >
                 {link.label}
               </Link>
-            )
+            ),
           )}
         </motion.div>
       )}
@@ -292,15 +318,16 @@ const ExperiencePage = () => {
             <div className="text-[#969696] text-md">{company.date}</div>
             <div className="text-sm">{company.team}</div>
           </motion.div>
-          <div className="w-full flex flex-col gap-14 md:w-4/5">
+          <div className="w-full flex flex-col divide-y divide-gray-100 md:w-4/5">
             {company.overview && (
               <motion.div
+                className="pb-12"
                 variants={commonMotion}
                 initial="start"
                 whileInView="end"
                 viewport={{ once: true }}
               >
-                <StatGrid stats={company.overview} size="lg" />
+                <StatGrid stats={company.overview} size="lg" variant="plain" />
               </motion.div>
             )}
             {company.contents.map((item, idx) => (

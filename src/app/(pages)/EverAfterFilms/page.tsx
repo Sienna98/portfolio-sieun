@@ -146,6 +146,30 @@ const EverAfterFilmsPage = () => {
               고객 입력 폼 — 영상 종류 선택, 사진 S3 직접 업로드, 영문 폼 별도
             </div>
           </motion.div>
+          <motion.div variants={commonMotion} className="w-full">
+            <Image
+              src="/images/everafter-dashboard.png"
+              alt="EverAfter Films 관리자 대시보드 — 누적 매출, 주문 상태별 집계, 컨펌 대기 · 진행중 주문"
+              width={1600}
+              height={847}
+              className="rounded-xl border border-gray-100 w-full h-auto"
+            />
+            <div className="text-xs text-[#969696] mt-2">
+              관리자 대시보드 — 누적 매출 · 유입 경로 · 상태별 주문 수 · 컨펌 대기 (고객명은 가림)
+            </div>
+          </motion.div>
+          <motion.div variants={commonMotion} className="w-full">
+            <Image
+              src="/images/everafter-calendar.png"
+              alt="EverAfter Films 제작 일정 달력 — 2026년 5월, 제작 시작일 · 마감일 · 완료 · 유튜브 업로드 표시"
+              width={1600}
+              height={1171}
+              className="rounded-xl border border-gray-100 w-full h-auto"
+            />
+            <div className="text-xs text-[#969696] mt-2">
+              제작 일정 달력 — 주문이 가장 많았던 2026년 5월, 제작 시작 · 완료 · 업로드 일정 (고객명은 가림)
+            </div>
+          </motion.div>
         </motion.div>
 
         {everAfterData.map((data, idx) => (

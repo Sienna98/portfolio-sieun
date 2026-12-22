@@ -11,7 +11,7 @@ const STEPS = [
   { no: "2", label: "스토리보드", desc: "14장면 · 장면별 편집" },
   { no: "3", label: "이미지", desc: "장면별 승인 · 재생성" },
   { no: "4", label: "영상 + TTS", desc: "image-to-video · 나레이션" },
-  { no: "5", label: "납품", desc: "다운로드 · 유튜브" },
+  { no: "5", label: "납품", desc: "다운로드 · 고객 전달" },
 ];
 
 const EverAfterFilmsPage = () => {

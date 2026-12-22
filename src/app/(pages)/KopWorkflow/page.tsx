@@ -30,7 +30,7 @@ const KopWorkflowPage = () => {
           <div className="font-medium">
             AI Automation / Front-end
             <span className="text-[#969696] ml-1.5">
-              - 주도 개발 (6개 스쿼드 · 17명 실사용, 2026.11부터 팀원 기여 합류)
+              - 주도 개발 (6개 스쿼드 · 22명 사용, 2026.11부터 팀원 기여 합류)
             </span>
           </div>
           <div className="mt-1 text-sm">2026.02 - 현재 (v3.8.1 · Night 모드 운영 중)</div>

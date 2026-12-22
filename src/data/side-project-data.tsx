@@ -19,7 +19,7 @@ export const kopWorkflowData = [
     title: "📍AI 에이전트 설계 포인트",
     list: [
       "자연어로 작업 범위 자동 판단 : 이슈 본문과 댓글만 읽고 WEB/API/CMS 레포 라벨과 워크트리를 스스로 결정",
-      "기획서 · 디자인 분석 → 코드 작성 : Google Docs/Sheets/Slides 자동 읽기, Figma 시안을 크롬에서 직접 읽어 레이어 · 수치 추출",
+      "기획서 · 디자인 분석 → 코드 작성 : Google Docs/Sheets/Slides 자동 읽기, Figma 시안을 크롬에서 직접 읽어 레이어 · 수치 추출(동료 제작 figma-to-ui 스킬 연동)",
       "밤에 맡길 일 가르기 : 요구사항만 읽는 등급 판정 서브에이전트(1~5등급 · 레벨 외). 등급 1·2만 자동, 3 이상은 개발자가 설계를 확인하고 강제 실행 라벨을 붙여야 실행",
       "추측하지 않는 무인 실행 : ABORT 규약(멈추고 이유 댓글 · 붙인 라벨 되돌림), 요청자 멘션 A/B 질문 댓글(이슈당 2회 · 3일 기한), 답 안의 지시문은 실행하지 않고 범위가 넓어지는 답은 보고만",
       "AI 리뷰봇 댓글 3단계 분류 : 자동 수정(lint/오타) · 사용자 확인(설계 의견) · 스킵(의도적 설계)",
@@ -57,7 +57,7 @@ export const kopWorkflowData = [
     list: [
       "기획 · 설계 · 개발 · 문서화 · 발표 주도 (v1 ~ v3.6 단독 개발, 30여 회 릴리즈)",
       "2026.11부터 팀원 기여 합류 : /watch 질문 대기 · 설계 판단 A/B · 강제 실행 라벨 · /deploy 운영 배포 · 야간 MR 코드리뷰 자동화 · 이슈당 에이전트 병렬 실행(팀원 MR 6건+). Core 설계 · 코드리뷰 · 머지 · Confluence 가이드 · 마켓플레이스 배포는 본인 담당",
-      "팀 마켓플레이스(front-office-marketplace) 플러그인 12종 중 하나로 배포. 동료가 만든 kop-code-review(2차 코드리뷰 · 야간 MR 리뷰) · kop-task-grade(난이도 등급 판정) 플러그인을 /build · /watch · 야간 체인의 코어 단계로 연동",
+      "팀 마켓플레이스(front-office-marketplace) 플러그인 12종 중 하나로 배포. 동료가 만든 kop-code-review(2차 코드리뷰 · 야간 MR 리뷰) · kop-task-grade(난이도 등급 판정) 플러그인과 figma-to-ui(피그마 시안 읽기) · rn-impact(앱 영향 판정) 스킬을 /analyze · /build · /watch · 야간 체인의 코어 단계로 연동",
       "6개 스쿼드 약 22명이 업무에 사용하며 피드백 → 버전별 반영",
     ],
   },

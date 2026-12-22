@@ -80,7 +80,7 @@ const EverAfterFilmsPage = () => {
               priority
             />
             <Image
-              src="/images/everafter-scene-2.jpg"
+              src="/images/everafter-scene-wedding.jpg"
               alt="EverAfter Films 생성 장면 — 결혼식 장면"
               width={960}
               height={540}

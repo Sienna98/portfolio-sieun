@@ -2,6 +2,7 @@ import { Figtree } from "next/font/google";
 
 import DesktopSideBar from "@/components/desktop-side-bar";
 import FloatingButton from "@/components/floating-button";
+import MotionProvider from "@/components/motion-provider";
 import { ToastContainer } from "react-toastify";
 import "../styles/globals.css";
 
@@ -28,8 +29,10 @@ export default function RootLayout({
         />
       </head>
       <body className={`${figTree.className}`}>
-        <DesktopSideBar>{children}</DesktopSideBar>
-        <FloatingButton />
+        <MotionProvider>
+          <DesktopSideBar>{children}</DesktopSideBar>
+          <FloatingButton />
+        </MotionProvider>
         <ToastContainer />
       </body>
     </html>

@@ -69,7 +69,7 @@ const PARAGRAPHS: React.ReactNode[][] = [
   [
     "화면을 만드는 데서 멈추지 않고, 팀이 일하는 방식을 바꾸는 도구까지 만듭니다.",
     <>
-      <Mark>KOP-Workflow</Mark>가 제 파트를 넘어 다른 파트까지 퍼진 것처럼,
+      <Mark>KOP-Workflow</Mark>가 제 스쿼드를 넘어 다른 스쿼드까지 퍼진 것처럼,
     </>,
     "제가 만든 것이 동료의 일을 덜어주는 경험을 계속 쌓아가겠습니다.",
   ],

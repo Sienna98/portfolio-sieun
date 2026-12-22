@@ -81,7 +81,7 @@ const EverAfterFilmsPage = () => {
             />
             <Image
               src="/images/everafter-scene-2.jpg"
-              alt="EverAfter Films 생성 장면 — 신랑 소개 split-screen"
+              alt="EverAfter Films 생성 장면 — 결혼식 장면"
               width={960}
               height={540}
               className="rounded-xl w-full h-auto"

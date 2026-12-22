@@ -30,10 +30,10 @@ const KopWorkflowPage = () => {
           <div className="font-medium">
             AI Automation / Front-end
             <span className="text-[#969696] ml-1.5">
-              - 1인 개발 (파트원 8~10명 실사용 · 피드백)
+              - 주도 개발 (5개 파트 · 11명 실사용, 2026.11부터 팀원 기여 합류)
             </span>
           </div>
-          <div className="mt-1 text-sm">2026.02 - 현재 (v3.4.0 전사 확산 진행 중)</div>
+          <div className="mt-1 text-sm">2026.02 - 현재 (v3.8.1 · Night 모드 운영 중)</div>
         </motion.div>
         <motion.div
           variants={staggerMotion}
@@ -92,6 +92,82 @@ AI 리뷰봇 댓글을 일일이 보는 게 번거롭다는 말에 댓글을 자
             <Image
               src="/images/kop-workflow-3.png"
               alt="KOP-Workflow AI 에이전트 5가지 핵심 역량"
+              width="740"
+              height="402"
+            />
+          </motion.div>
+          <motion.div variants={commonMotion} className="w-full pt-4">
+            <h4 className="text-2xl font-semibold w-full text-left">
+              2차 — Night 모드 (2026.11 ~)
+            </h4>
+            <div className="text-[#969696] mt-1 text-sm text-left">
+              퇴근 전 /watch 한 줄, 아침에는 MR · 스테이징
+            </div>
+          </motion.div>
+          <motion.div variants={commonMotion}>
+            <Image
+              src="/images/kop-workflow-night-1.png"
+              alt="KOP-Workflow Night 모드 — 퇴근 후에도 일하는 개발 파이프라인"
+              width="740"
+              height="402"
+            />
+          </motion.div>
+          <motion.p
+            variants={commonMotion}
+            className="text-sm whitespace-pre-wrap break-keep leading-6"
+          >
+            {`2026년 11월에는 자동화의 성격을 한 번 더 바꿨습니다.
+4월의 1차 자동화는 개발자가 낮에 터미널 앞에서 커맨드를 "쳐야" 돌았습니다. 사람이 있을 때만요.
+이제는 퇴근 전 /watch 한 줄이면 내 Jira 이슈 전부에 난이도 등급(1~5)을 붙이고, 쉬운 것(등급 1·2)만 골라
+밤새 하나씩 셋업 → 분석 → 구현 → 셀프리뷰 → Draft MR → 스테이징까지 처리합니다.
+
+같은 달 회사의 이슈 트래커가 Asana에서 Jira로 바뀌었는데,
+미리 17개 커맨드의 트래커 호출을 13개 연산으로 추상화해 둔 덕에
+구현부만 교체해 전환 당일 전 파트가 동시에 옮겨갈 수 있었습니다.`}
+          </motion.p>
+          <motion.div variants={commonMotion}>
+            <Image
+              src="/images/kop-workflow-night-2.png"
+              alt="/watch 한 줄이 밤새 하는 일 — 등급 판정 → 큐 선별 → 무인 체인 → 정지·보고"
+              width="740"
+              height="402"
+            />
+          </motion.div>
+          <motion.p
+            variants={commonMotion}
+            className="text-sm whitespace-pre-wrap break-keep leading-6"
+          >
+            {`무인 실행에서 가장 공들인 것은 "추측하지 않는다"는 원칙입니다.
+이슈번호 · 기획서 · 요구사항처럼 틀리면 안 되는 것은 멈추고 이유를 남기며(ABORT),
+모르는 것은 요청자를 멘션한 A/B 질문 댓글을 남기고 다음 이슈로 넘어갑니다.
+답이 달리면 다음 /watch가 멈춘 자리부터 이어가고, 연결이 끊겨도 20분 안에 스스로 복구합니다.
+자동 범위는 되돌리기 쉬운 브랜치 · MR · 스테이징까지로 긋고, 리뷰 · 머지 · 운영 배포는 사람이 합니다.`}
+          </motion.p>
+          <motion.div variants={commonMotion}>
+            <Image
+              src="/images/kop-workflow-night-3.png"
+              alt="추측하지 않는다 — 무인 실행의 안전장치 (ABORT 규약 · 결과 라벨 · 자가 복구)"
+              width="740"
+              height="402"
+            />
+          </motion.div>
+          <motion.p
+            variants={commonMotion}
+            className="text-sm whitespace-pre-wrap break-keep leading-6"
+          >
+            {`3주간 밤에 21건을 돌려 14건을 사람 개입 없이 완주했고, 그중 5건은 QA까지 통과했습니다.
+11월 30일에는 마이페이지 개편 에픽을 8개 구좌로 쪼개 하룻밤(1시간 27분)에 연속으로 끝냈습니다.
+이 결과를 2026.11 AX 드림팀상 개인 부문으로 제출했습니다.
+
+지금은 더 이상 1인 프로젝트가 아닙니다.
+11월 이후 팀원들이 질문 대기, 설계 판단 A/B, 강제 실행 라벨, /deploy 운영 배포, 이슈당 에이전트 병렬 실행을 MR로 기여했고,
+저는 Core plugin 설계와 파트별 team-pack(프론트오피스 · 버티컬 · 백오피스 · PO/PIMS · WMS), 리뷰 · 릴리즈 · 가이드를 맡고 있습니다.
+"AI를 잘 쓰는 개발자"에서 "팀이 AI를 잘 쓰게 만드는 개발자"로 역할이 옮겨간 셈입니다.`}
+          </motion.p>
+          <motion.div variants={commonMotion}>
+            <Image
+              src="/images/kop-workflow-night-4.png"
+              alt="팀이 실제로 쓰고 있다 — Jira 전환 후 3주 실측과 11~12월 릴리즈"
               width="740"
               height="402"
             />

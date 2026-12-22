@@ -14,34 +14,39 @@ export const ExperienceList = [
     team: "프로젝트 개발팀/프론트개발",
     contents: [
       {
-        title: "AI 개발 워크플로우 자동화 — KOP-Workflow (1인 개발 · 전사 확산 중)",
+        title: "AI 개발 워크플로우 자동화 — KOP-Workflow (주도 개발 · 5개 파트 확산)",
         date: "2026.02 - 현재",
         list: [
           {
             subTitle: "[프로젝트 개요]",
             contents: [
-              "Asana · GitLab · Slack · ArgoCD · Google Workspace 5개 도구를 오가며 태스크 1건당 약 1시간이 걸리던 17단계 반복 업무를 Claude Code 플러그인 커맨드 3개로 압축한 개발 워크플로우 자동화 도구",
-              "사내 테크토크에서 아이디어를 얻어 워크샵 당일 약 4시간 만에 v1을 완성하고, 파트원 실사용 피드백을 반영하며 v3.4.0(전사 확산 아키텍처)까지 단독 개발·운영 중",
+              "Jira(舊 Asana) · GitLab · Slack · ArgoCD · Google Workspace를 오가며 태스크 1건당 약 1시간이 걸리던 17단계 반복 업무를 Claude Code 플러그인 커맨드 3개로 압축하고, 이후 퇴근 전 /watch 한 줄로 쉬운 이슈를 밤새 무인 처리하는 Night 모드까지 확장한 개발 워크플로우 자동화 도구",
+              "사내 테크토크에서 아이디어를 얻어 워크샵 당일 약 4시간 만에 v1을 완성하고, 파트원 실사용 피드백을 반영하며 v3.8.1까지 30여 회 릴리즈. 2026.11부터는 팀원의 MR · 스킬 기여를 받아 Core 설계 · 리뷰 · 릴리즈를 주도하며 함께 운영 중",
             ],
           },
           {
             subTitle: "[주요 업무]",
             contents: [
-              "커맨드 설계 : /my → /setup-asana → /analyze → /build → /done → /merge(+ /fix) 로 이어지는 태스크 라이프사이클을 자연어 스펙(.md)으로 정의하고 Auto 모드로 자동 체이닝",
-              "AI 에이전트 품질 설계 : 14단계 셀프 코드리뷰, AI 리뷰봇 댓글 3단계 분류(자동 수정/사용자 확인/스킵), 기획서(Google Docs)·Figma 캡처 자동 분석 → 코드 작성, 작업 계획 히스토리 축적으로 유사 사례 재활용",
+              "커맨드 설계 : /my → /setup → /analyze → /build → /done → /merge(+ /fix) 로 이어지는 이슈 라이프사이클을 자연어 스펙(.md)으로 정의하고 auto 모드로 자동 체이닝",
+              "AI 에이전트 품질 설계 : 14단계 셀프 코드리뷰(4묶음 병렬 서브에이전트), AI 리뷰봇 댓글 3단계 분류(자동 수정/사용자 확인/스킵), 기획서(Google Docs) · Figma 시안 자동 분석 → 코드 작성, 작업 계획 히스토리 축적으로 유사 사례 재활용",
+              "Night 모드 (2026.11~) : 퇴근 전 /watch 한 줄 → 미시작 이슈 난이도 1~5등급 자동 판정 → 등급 1·2만 큐에 넣어 setup → analyze → build → done을 사람 확인 없이 연쇄 실행. 모르는 건 추측 대신 요청자를 멘션한 A/B 질문 댓글을 남기고 다음 이슈로, 답이 달리면 멈춘 자리부터 재개",
+              "무인 실행 안전장치 : ABORT 규약(추측 금지 · 붙였던 라벨 되돌림), 결과 라벨 상태기계(끝남/답변 대기/멈춤/밤에 안 함), 세션 heartbeat 자가 복구(끊김 시 20분 내 재개), 되돌리기 쉬운 범위(브랜치 · MR · 스테이징)까지만 자동 — 리뷰 · 머지 · 운영 배포는 사람",
+              "Asana → Jira 전환 (2026.11) : 17개 커맨드 파일의 트래커 호출을 '이슈 트래커 연산' 13개로 먼저 추상화한 뒤 구현부만 교체해 전환일에 전 파트 동시 이관. 라벨 기반 단계 상태 관리, QA 공용 스페이스 티켓 연동",
+              "파트별 확산 : 프론트오피스 → 버티컬(2026.03) → 백오피스(2026.10) → PO/PIMS(2026.11) → WMS(2026.12). Core plugin + 파트별 team-pack 구조로 레포 · 배포 방식 · 리뷰 채널 · QA 절차 차이를 설정 파일 하나로 흡수, 새 파트 추가는 질문지 회신 → 설정 1~2일 → 파일럿 1건",
+              "측정 : /stats 커맨드로 Jira 라벨 이력 · GitLab MR만으로 사이클타임 · 등급별 소요 · 리뷰/QA 대기를 집계하는 단일 HTML 대시보드 생성(팀원 PC 파일 불필요)",
               "병렬 작업 구조 : git worktree 기반 태스크별 독립 작업 폴더로 여러 터미널 동시 진행, 멀티 레포(WEB/API/CMS) MR 동시 생성",
-              "파트별 확산 : 프론트오피스 → 버티컬(슬랙 배포봇 · Hybris/Jenkins · 11개 사이트) → 백오피스(team-config 설계 · 파일럿) 순으로 확산. v3.4.0에서 Core plugin + 팀별 team-pack 분리 아키텍처 설계",
-              "운영/공유 : GitLab CLI 전면 전환, 버전별 Confluence 가이드 자동 업로드, 파트 공유 미팅(2026.02) · 테크토크(2026.03) · 타운홀 발표, 사내 AX 프로젝트 제출(2026.04, 대상 수상)",
-              "후속 스킬 : Asana 태스크 트리를 읽어 Playwright로 자동 검증하고 결과를 Asana에 기록하는 /dev-test 스킬 개발(2026.05~) → 회사 스킬 허브(purple-skills) 기여",
+              "운영/공유 : GitLab CLI 전면 전환, 버전별 Confluence 가이드 자동 업로드, 파트 공유 미팅(2026.02) · 테크토크(2026.03) · 타운홀 발표, 사내 AX 프로젝트 2회 제출(2026.04 대상 수상 · 2026.11 Night 모드)",
+              "후속 스킬 : 태스크 트리를 읽어 Playwright로 자동 검증하고 결과를 기록하는 /dev-test 스킬 개발(2026.05~) → 회사 스킬 허브(purple-skills) 기여. 팀원이 만든 figma-to-ui · rn-impact 스킬을 /analyze · /build 단계에 연동",
             ],
           },
           {
             subTitle: "[성과]",
             contents: [
-              "태스크 1건당 비개발 반복 업무 약 80% 절감 (약 60분 → 10~15분), 파트 8명 기준 연 864시간 절감",
-              "커맨드 활용률 92.5%, 사용자 개입 거의 없이 완주하는 완전 자동화 성공률 약 50%",
-              "프론트오피스 스쿼드 10명 전원 상시 사용, 도입 이후 합류한 신규 입사자 5명이 별도 온보딩 없이 즉시 투입",
-              "2026.04 사내 AX 프로젝트 대상(1등) 수상, 2026.03 버티컬 파트 확산 → 2026.07 백오피스 파트 파일럿 진행",
+              "태스크 1건당 비개발 반복 업무 약 80% 절감 (약 60분 → 10~15분), 파트 8명 기준 연 864시간 절감 (2026.04 측정)",
+              "커맨드 활용률 92.5%, 사용자 개입 거의 없이 완주하는 완전 자동화 성공률 약 50% → Night 모드에서는 사람이 붙어 있는 시간 0",
+              "Night 모드 3주 실측 (2026.11.13 - 12.04) : 등급 판정 53건 · 야간 실행 21건 → 사람 개입 없이 완주 14건 · QA 통과 5건. 하룻밤 8건 연속 완주(1시간 27분, 개입 0회)",
+              "Jira 전환 후 3주간 5개 파트 11명 사용 · 3명이 Night 모드 실행. 11~12월 릴리즈 11회에 팀원 MR 6건 + 스킬 2종 반영",
+              "2026.04 사내 AX 프로젝트 대상(1등) 수상 · 2026.11 AX 드림팀상 개인 부문 제출(Night 모드)",
               <a
                 href="/KopWorkflow"
                 className="text-[#969696] border-b border-gray-600"
@@ -58,14 +63,22 @@ export const ExperienceList = [
             width: 700,
             height: 380,
           },
+          {
+            src: "/images/kop-workflow-night-2.png",
+            alt: "KOP-Workflow Night 모드 — /watch 한 줄이 밤새 하는 일",
+            width: 700,
+            height: 380,
+          },
         ],
         skills: [
-          "Claude Code (Plugin / Custom Command / Skill)",
+          "Claude Code (Plugin / Custom Command / Skill / Sub-agent)",
+          "Jira REST API",
           "Asana API",
           "GitLab CLI & API",
           "Slack Bot",
           "ArgoCD API",
           "Google Workspace CLI",
+          "Python (집계 스크립트)",
           "Playwright",
           "git worktree",
         ],

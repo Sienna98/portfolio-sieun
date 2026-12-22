@@ -139,10 +139,6 @@ export const ExperienceList: ExperienceCompany[] = [
             label: "대형 개편 완주",
             note: "상품 상세 · 세일 · 이중탭바",
           },
-          {
-            value: "당일~익일",
-            label: "세일 오픈 직후 회귀 이슈 6건 수정",
-          },
         ],
         highlights: [
           "상품 상세 개편 · 2025.11-26.03 : 전면 개편 + 앱 웹뷰 → SPA 전환, 색상 정보 프리페치 캐싱으로 재조회 제거",

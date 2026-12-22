@@ -57,6 +57,7 @@ export const kopWorkflowData = [
     list: [
       "기획 · 설계 · 개발 · 문서화 · 발표 주도 (v1 ~ v3.6 단독 개발, 30여 회 릴리즈)",
       "2026.11부터 팀원 기여 합류 : /watch 질문 대기 · 설계 판단 A/B · 강제 실행 라벨 · /deploy 운영 배포 · 야간 MR 코드리뷰 자동화 · 이슈당 에이전트 병렬 실행(팀원 MR 6건+). Core 설계 · 코드리뷰 · 머지 · Confluence 가이드 · 마켓플레이스 배포는 본인 담당",
+      "팀 마켓플레이스(front-office-marketplace) 플러그인 12종 중 하나로 배포. 동료가 만든 kop-code-review(2차 코드리뷰 · 야간 MR 리뷰) · kop-task-grade(난이도 등급 판정) 플러그인을 /build · /watch · 야간 체인의 코어 단계로 연동",
       "6개 스쿼드 약 22명이 업무에 사용하며 피드백 → 버전별 반영",
     ],
   },

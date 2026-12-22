@@ -56,7 +56,7 @@ const PARAGRAPHS: React.ReactNode[][] = [
       Claude Code 기반 워크플로우 <Mark>KOP-Workflow</Mark>를 직접 만들어
     </>,
     "이슈 분석부터 구현 · 테스트 · MR까지 한 흐름으로 묶었고,",
-    "지금은 5개 파트 11명이 쓰며 야간 무인 실행(Night 모드)까지 운영 중입니다.",
+    "지금은 6개 스쿼드 약 22명이 쓰며 야간 무인 실행(Night 모드)까지 운영 중입니다.",
     <>
       이 프로젝트로 <Mark>사내 AX 대상(1등)</Mark>을 받았습니다.
     </>,

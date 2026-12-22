@@ -54,14 +54,14 @@ export const ExperienceList: ExperienceCompany[] = [
     overview: [
       { value: "533건", label: "머지된 MR (2023 - 2026)" },
       { value: "8개", label: "프로젝트 · 스쿼드" },
-      { value: "5개 파트", label: "AI 워크플로우 확산" },
+      { value: "6개 스쿼드", label: "AI 워크플로우 확산" },
       { value: "AX 대상", label: "2026.04 사내 1등" },
     ],
     contents: [
       {
         title: "AI 개발 워크플로우 자동화 — KOP-Workflow",
         date: "2026.02 - 현재",
-        role: "Claude Code 플러그인 · 주도 개발 · 5개 파트 확산",
+        role: "Claude Code 플러그인 · 주도 개발 · 6개 스쿼드 확산",
         summary:
           "Jira · GitLab · Slack · ArgoCD를 오가던 17단계 반복 업무를 커맨드 3개로 압축하고, 퇴근 전 /watch 한 줄로 쉬운 이슈를 밤새 무인 처리하는 Night 모드까지 확장",
         stats: [
@@ -80,8 +80,8 @@ export const ExperienceList: ExperienceCompany[] = [
             note: "3주 실측 · QA 통과 5건",
           },
           {
-            value: "11명",
-            label: "5개 파트 일일 사용",
+            value: "약 22명",
+            label: "6개 스쿼드 사용",
             note: "릴리즈 30+회",
           },
         ],

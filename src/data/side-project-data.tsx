@@ -9,7 +9,7 @@ export const kopWorkflowData = [
       "/build : 계획 기반 코드 구현 → 린트 · 포맷 자동 → 14단계 셀프 코드리뷰(4묶음 병렬 서브에이전트) → 로컬 서버 자동 실행",
       "/done : MR 생성 → AI 리뷰봇 댓글 3단계 분류 처리 → 슬랙 코드리뷰 요청 → 스테이징 배포(GitLab Pipeline/ArgoCD/슬랙 배포봇/Jenkins) → QA 공용 스페이스 티켓 생성",
       "/merge : QA 완료 감지 → 머지 요청 → worktree 정리, /fix : MR 리뷰 · QA 피드백 반영",
-      "/watch (Night 모드, 2026.11~) : 미시작 이슈 난이도 등급 판정 → 등급 1·2만 큐 → setup → analyze → build → done 무인 체인 → 질문 대기 · 결과 라벨 · 슬랙 DM 보고. 세션 heartbeat로 끊겨도 20분 내 자가 복구",
+      "/watch (Night 모드, 2026.11~) : 미시작 이슈 난이도 등급 판정 → 등급 1·2만 큐 → setup → analyze → build → done 무인 체인(스테이징 배포 → MR 코드리뷰 · 라인 코멘트 · 수정 · 재배포 → 슬랙 코드리뷰 요청, v3.7.0) → 질문 대기 · 결과 라벨 · 슬랙 DM 보고. 이슈당 에이전트 병렬 실행(v3.8.0), 세션 heartbeat로 끊겨도 20분 내 자가 복구",
       "/stats : Jira 라벨 이력 · GitLab MR만으로 사이클타임 · 등급별 소요 · 리뷰/QA 대기를 집계하는 단일 HTML 대시보드",
       "/deploy (팀원 기여) : 정기 운영 배포 — 머지 요청 수집 → 배포 브랜치 → 베타 → 운영 태그",
       "auto 모드 : /setup {KEY} auto 한 줄로 setup → analyze → build → done 자동 체이닝",
@@ -56,7 +56,7 @@ export const kopWorkflowData = [
     title: "📍작업 기여도",
     list: [
       "기획 · 설계 · 개발 · 문서화 · 발표 주도 (v1 ~ v3.6 단독 개발, 30여 회 릴리즈)",
-      "2026.11부터 팀원 기여 합류 : /watch 질문 대기 · 설계 판단 A/B · 강제 실행 라벨 · /deploy 운영 배포 · 이슈당 에이전트 병렬 실행(팀원 MR 6건+). Core 설계 · 코드리뷰 · 머지 · Confluence 가이드 · 마켓플레이스 배포는 본인 담당",
+      "2026.11부터 팀원 기여 합류 : /watch 질문 대기 · 설계 판단 A/B · 강제 실행 라벨 · /deploy 운영 배포 · 야간 MR 코드리뷰 자동화 · 이슈당 에이전트 병렬 실행(팀원 MR 6건+). Core 설계 · 코드리뷰 · 머지 · Confluence 가이드 · 마켓플레이스 배포는 본인 담당",
       "6개 스쿼드 약 22명이 업무에 사용하며 피드백 → 버전별 반영",
     ],
   },

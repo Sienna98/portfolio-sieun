@@ -185,7 +185,7 @@ AI 리뷰봇 댓글을 일일이 보는 게 번거롭다는 말에 댓글을 자
             initial="start"
             whileInView="end"
             viewport={{ once: true, amount: 0.3 }}
-            className={`w-full ${
+            className={`w-full ${idx === 0 ? "border-t pt-8" : ""} ${
               idx !== kopWorkflowData.length - 1 ? "border-b pb-8" : ""
             }`}
             key={idx}

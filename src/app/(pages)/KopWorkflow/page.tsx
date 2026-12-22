@@ -153,6 +153,14 @@ AI 리뷰봇 댓글을 일일이 보는 게 번거롭다는 말에 댓글을 자
               height="402"
             />
           </motion.div>
+          <motion.div variants={commonMotion}>
+            <Image
+              src="/images/kop-workflow-night-4.png"
+              alt="팀이 실제로 쓰고 있다 — Jira 전환 후 3주 실측과 11~12월 릴리즈"
+              width="740"
+              height="402"
+            />
+          </motion.div>
           <motion.p
             variants={commonMotion}
             className="text-sm whitespace-pre-wrap break-keep leading-6"
@@ -170,14 +178,6 @@ AI 리뷰봇 댓글을 일일이 보는 게 번거롭다는 말에 댓글을 자
 저는 Core 설계와 팀별 team-pack, 리뷰 · 릴리즈 · 가이드를 맡습니다.
 "AI를 잘 쓰는 개발자"에서 "팀이 AI를 잘 쓰게 만드는 개발자"로 역할이 옮겨간 셈입니다.`}
           </motion.p>
-          <motion.div variants={commonMotion}>
-            <Image
-              src="/images/kop-workflow-night-4.png"
-              alt="팀이 실제로 쓰고 있다 — Jira 전환 후 3주 실측과 11~12월 릴리즈"
-              width="740"
-              height="402"
-            />
-          </motion.div>
         </motion.div>
         {kopWorkflowData.map((data, idx) => (
           <motion.div

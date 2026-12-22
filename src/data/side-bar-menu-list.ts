@@ -14,6 +14,11 @@ export const menuList = [
         link: "/KopWorkflow",
         type: "router",
       },
+      {
+        title: "EverAfter Films",
+        link: "/EverAfterFilms",
+        type: "router",
+      },
       // 미공개 (2026-12-22) — 다시 열려면 주석 해제 + 각 page.tsx 의 notFound() 제거
       // {
       //   title: "Purple Place",

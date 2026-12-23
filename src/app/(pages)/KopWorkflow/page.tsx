@@ -4,6 +4,7 @@ import { kopWorkflowData } from "@/data/side-project-data";
 import { commonMotion, staggerMotion } from "@/motions/common-motions";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import NightTerminal from "@/components/night-terminal";
 
 const KopWorkflowPage = () => {
   return (
@@ -133,6 +134,9 @@ AI 리뷰봇 댓글을 일일이 보는 게 번거롭다는 말에 댓글을 자
               width="740"
               height="402"
             />
+          </motion.div>
+          <motion.div variants={commonMotion} className="w-full">
+            <NightTerminal />
           </motion.div>
           <motion.p
             variants={commonMotion}

@@ -38,7 +38,7 @@ const EverAfterFilmsPage = () => {
             </span>
           </div>
           <div className="mt-1 text-sm">
-            2026.02 - 현재 (유료 주문 · 납품 운영 중)
+            2026.02 개발 시작 · 2026.04 - 현재 운영 (유료 주문 · 납품 중)
           </div>
         </motion.div>
 

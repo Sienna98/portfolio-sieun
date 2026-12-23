@@ -232,6 +232,7 @@ const ExperienceCard = ({
       {issueCount > 0 && (
         <div
           id={`${itemKey}-issues`}
+          inert={!open}
           className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
             open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
           }`}

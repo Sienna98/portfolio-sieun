@@ -4,6 +4,7 @@ import { kopWorkflowData } from "@/data/side-project-data";
 import { commonMotion, staggerMotion } from "@/motions/common-motions";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import PageNav from "@/components/page-nav";
 import NightTerminal from "@/components/night-terminal";
 
 const KopWorkflowPage = () => {
@@ -230,6 +231,9 @@ WMS는 12월 초 질문지 회신에서 시작해 같은 달 안에 배포까지
             </ul>
           </motion.div>
         ))}
+        <motion.div variants={commonMotion} className="w-full">
+          <PageNav />
+        </motion.div>
       </motion.div>
     </article>
   );

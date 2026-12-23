@@ -4,6 +4,7 @@ import { everAfterData, everAfterStats } from "@/data/side-project-data";
 import { commonMotion, staggerMotion } from "@/motions/common-motions";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import PageNav from "@/components/page-nav";
 
 const LINKS = [
   { label: "Instagram @ever.after_films", href: "https://www.instagram.com/ever.after_films" },
@@ -231,6 +232,9 @@ const EverAfterFilmsPage = () => {
             </ul>
           </motion.div>
         ))}
+        <motion.div variants={commonMotion} className="w-full">
+          <PageNav />
+        </motion.div>
       </motion.div>
     </article>
   );

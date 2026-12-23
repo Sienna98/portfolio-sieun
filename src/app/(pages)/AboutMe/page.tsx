@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import Link from "next/link";
+import PageNav from "@/components/page-nav";
 import { EMAIL } from "@/constants/contact";
 import { handleCopyEmail } from "@/utils/copyEmail";
 import { commonMotion, staggerMotion } from "@/motions/common-motions";
@@ -165,13 +165,8 @@ const AboutMePage = () => {
           ))}
         </div>
 
-        <motion.div variants={commonMotion} className="pt-2 border-t border-gray-100">
-          <Link
-            href="/Experience"
-            className="inline-block mt-4 text-sm font-semibold text-[#2f9a62]"
-          >
-            Experience 보기 →
-          </Link>
+        <motion.div variants={commonMotion}>
+          <PageNav />
         </motion.div>
       </motion.div>
     </article>

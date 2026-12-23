@@ -216,7 +216,7 @@ export const ExperienceList: ExperienceCompany[] = [
           },
         ],
         images: [
-          { src: "/images/brand.png", alt: "코오롱몰 브랜드관", width: 700, height: 350 },
+          { src: "/images/brand.webp", alt: "코오롱몰 브랜드관", width: 700, height: 350 },
         ],
         skills: [
           "React",
@@ -394,7 +394,7 @@ export const ExperienceList: ExperienceCompany[] = [
           },
         ],
         images: [
-          { src: "/images/purple-place-1.png", alt: "purple place", width: 620, height: 350 },
+          { src: "/images/purple-place-1.webp", alt: "purple place", width: 620, height: 350 },
         ],
         skills: ["React", "TypeScript", "Next.js", "Styled-Components"],
       },

@@ -53,7 +53,7 @@ const PurplePlacePage = () => {
         >
           <motion.div variants={commonMotion}>
             <Image
-              src="/images/purple-place-1.png"
+              src="/images/purple-place-1.webp"
               alt="purple place"
               width="700"
               height="390"
@@ -73,7 +73,7 @@ const PurplePlacePage = () => {
           </motion.p>
           <motion.div variants={commonMotion}>
             <Image
-              src="/images/purple-place-2.png"
+              src="/images/purple-place-2.webp"
               alt="purple place"
               width="700"
               height="390"

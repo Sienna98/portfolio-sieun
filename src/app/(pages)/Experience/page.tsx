@@ -9,6 +9,7 @@ import { commonMotion, staggerMotion } from "@/motions/common-motions";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import PageNav from "@/components/page-nav";
 import { useState } from "react";
 
 /**
@@ -340,6 +341,7 @@ const ExperiencePage = () => {
           </div>
         </div>
       ))}
+      <PageNav className="pb-4" />
     </article>
   );
 };

@@ -1,0 +1,50 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+// 읽는 순서대로 — 사이드바 순서와 동일
+const ORDER = [
+  { href: "/AboutMe", label: "About me" },
+  { href: "/Experience", label: "Experience" },
+  { href: "/KopWorkflow", label: "KOP Workflow" },
+  { href: "/EverAfterFilms", label: "EverAfter Films" },
+];
+
+const PageNav = ({ className = "" }: { className?: string }) => {
+  const pathname = usePathname();
+  const idx = ORDER.findIndex((o) => o.href === pathname);
+  if (idx < 0) return null;
+  const prev = ORDER[idx - 1];
+  const next = ORDER[idx + 1];
+
+  return (
+    <nav
+      aria-label="페이지 이동"
+      className={`w-full flex justify-between items-center gap-4 text-sm pt-6 border-t border-gray-100 ${className}`}
+    >
+      {prev ? (
+        <Link
+          href={prev.href}
+          className="text-[#969696] hover:text-[#2f9a62] transition"
+        >
+          ← {prev.label}
+        </Link>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <Link
+          href={next.href}
+          className="font-semibold text-[#2f9a62] hover:opacity-70 transition"
+        >
+          {next.label} →
+        </Link>
+      ) : (
+        <span />
+      )}
+    </nav>
+  );
+};
+
+export default PageNav;

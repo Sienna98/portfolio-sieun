@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 
 const INTRO =
-  "Front-end Developer · 코오롱몰 4년 · 팀의 일하는 방식을 바꾸는 도구를 만듭니다.";
+  "Front-end Developer · 4년의 커머스 프론트엔드, 지금은 AX로 팀을 바꿉니다.";
 
 const LINKS = [
   { label: "About me", href: "/AboutMe" },
@@ -46,10 +46,10 @@ const Home = () => {
             transition={{ duration: 0.6, delay: 1.2, ease: "easeOut" }}
             className="absolute top-full left-0 mt-4 md:mt-6 lg:mt-8 pl-1 md:pl-2 lg:pl-3 break-keep whitespace-nowrap"
           >
-            <p className="hidden md:block md:text-base lg:text-lg text-[#555] leading-snug">
+            <p className="hidden md:block md:text-base lg:text-lg text-[#333] leading-snug">
               {INTRO}
             </p>
-            <div className="md:mt-3 flex gap-4 text-[13px] md:text-base font-semibold">
+            <div className="md:hidden flex gap-4 text-[13px] font-semibold text-[#555]">
               {LINKS.map((l) => (
                 <Link
                   key={l.href}

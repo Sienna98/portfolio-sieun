@@ -5,6 +5,12 @@ import { commonMotion, staggerMotion } from "@/motions/common-motions";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
+const LINKS = [
+  { label: "Instagram @ever.after_films", href: "https://www.instagram.com/ever.after_films" },
+  { label: "YouTube @wedding_video_everafter", href: "https://www.youtube.com/@wedding_video_everafter" },
+  { label: "고객 입력 폼", href: "https://everafterfilms.vercel.app/form" },
+];
+
 const STEPS = [
   { no: "폼", label: "고객 입력", desc: "사진 · 이야기 50여 항목" },
   { no: "1", label: "캐릭터", desc: "생성 → 시트 → 승인" },
@@ -39,6 +45,19 @@ const EverAfterFilmsPage = () => {
           </div>
           <div className="mt-1 text-sm">
             2026.02 개발 시작 · 2026.04 - 현재 운영 (유료 주문 · 납품 중)
+          </div>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#969696] border-b border-gray-400 break-keep"
+              >
+                {link.label} ↗
+              </a>
+            ))}
           </div>
         </motion.div>
 

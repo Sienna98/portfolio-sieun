@@ -53,7 +53,7 @@ export const ExperienceList: ExperienceCompany[] = [
     team: "프로젝트 개발팀/프론트개발",
     overview: [
       { value: "533건", label: "머지된 MR (2023 - 2026)" },
-      { value: "7개", label: "참여 프로젝트 · 스쿼드 (2023 - 2026 누적)" },
+      { value: "7개", label: "참여 프로젝트 · 스쿼드\n(2023 - 2026 누적)" },
       { value: "6개 스쿼드", label: "AI 워크플로우 확산" },
       { value: "AX 대상", label: "2026.04 사내 1등" },
     ],

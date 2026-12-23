@@ -65,7 +65,7 @@ const StatGrid = ({
             {stat.value}
           </div>
           <div
-            className={`mt-1 break-keep leading-4 ${
+            className={`mt-1 break-keep leading-4 whitespace-pre-line ${
               variant === "plain"
                 ? "text-[13px] text-[#444] font-medium"
                 : "text-xs text-[#555]"

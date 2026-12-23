@@ -96,7 +96,7 @@ export const ExperienceList: ExperienceCompany[] = [
           "Asana → Jira 전환 : 트래커 호출을 연산 13개로 추상화해 전환일에 전 스쿼드 동시 이관",
           "Core plugin + 팀별 team-pack : 프론트오피스 → 버티컬 → 백오피스 → PO/PIMS → WMS",
         ],
-        links: [{ label: "상세 보기 · Side Project › KOP Workflow", href: "/KopWorkflow" }],
+        links: [{ label: "상세 보기 · Projects › KOP Workflow", href: "/KopWorkflow" }],
         images: [
           {
             src: "/images/kop-workflow-night-2.png",

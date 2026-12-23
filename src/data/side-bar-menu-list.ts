@@ -7,7 +7,7 @@ export const menuList = [
     ],
   },
   {
-    category: "Side Project",
+    category: "Projects",
     list: [
       {
         title: "KOP Workflow",

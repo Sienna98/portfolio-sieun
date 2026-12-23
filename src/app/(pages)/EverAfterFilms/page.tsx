@@ -121,6 +121,23 @@ const EverAfterFilmsPage = () => {
 그래서 Supabase에 주문 · 장면 상태 모델을 만들고, Next.js 관리자 페이지로 옮겼습니다.
 지금은 생성 호출을 웹 API가 직접 하고, 주문부터 납품까지 한 화면에서 처리합니다.`}
           </motion.p>
+          <motion.div variants={commonMotion} className="w-full">
+            <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-black">
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src="https://www.youtube-nocookie.com/embed/videoseries?list=UUWSqrffPqMY8Y-H2vjcnfZA&rel=0"
+                title="EverAfter Films 유튜브 채널 — 최신 납품 영상"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <div className="text-[#969696] mt-2 text-xs text-center break-keep">
+              완성 영상 — 유튜브 채널 업로드 목록이라 항상 최신 납품 영상부터
+              재생됩니다
+            </div>
+          </motion.div>
 
           <motion.div variants={commonMotion} className="w-full text-left">
             <div className="text-xs font-semibold text-[#969696] mb-2">

@@ -33,7 +33,7 @@ const KopWorkflowPage = () => {
               - 주도 개발 (6개 스쿼드 · 약 22명 사용)
             </span>
           </div>
-          <div className="mt-1 text-sm">2026.02 - 현재 (v3.8.1 · Night 모드 운영 중)</div>
+          <div className="mt-1 text-sm">2026.02 - 현재 (v3.8.2 · Night 모드 운영 중)</div>
         </motion.div>
         <motion.div
           variants={staggerMotion}

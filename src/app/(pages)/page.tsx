@@ -16,10 +16,10 @@ const Home = () => {
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 1, ease: "easeInOut" }}
           >
-            <div className="font-extrabold text-[40px] md:text-[80px] lg:text-[180px]">
+            <div className="font-extrabold text-[50px] md:text-[80px] lg:text-[180px]">
               SIEUN
             </div>
-            <div className="font-semibold text-[40px] md:text-[80px] lg:text-[160px]">
+            <div className="font-semibold text-[50px] md:text-[80px] lg:text-[160px]">
               PORTFOLIO
             </div>
           </motion.h1>
@@ -27,7 +27,7 @@ const Home = () => {
             initial={{ x: "100vw" }}
             animate={{ x: 0 }}
             transition={{ duration: 2, delay: 0, ease: "easeInOut" }}
-            className="bg-[#58CE8F] rounded-full w-[20px] h-[20px] mb-[5px] md:w-[30px] md:h-[30px] md:mb-[10px] lg:w-[50px] lg:h-[50px] lg:mb-[20px]"
+            className="bg-[#58CE8F] rounded-full w-[22px] h-[22px] mb-[7px] md:w-[30px] md:h-[30px] md:mb-[10px] lg:w-[50px] lg:h-[50px] lg:mb-[20px]"
           />
         </div>
       </div>

@@ -111,7 +111,7 @@ const PurplePlacePage = () => {
               {data.list.map((list, idx) => (
                 <li
                   key={idx}
-                  className="before:content-['-'] before:pr-1.5 text-sm"
+                  className="relative pl-3.5 before:absolute before:left-0 before:content-['-'] text-sm"
                 >
                   {list}
                 </li>

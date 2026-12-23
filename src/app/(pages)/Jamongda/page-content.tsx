@@ -98,7 +98,7 @@ API 제작 및 연동 등을 직접 진행하면서 많은 것을 배울 수 있
               {data.list.map((list, idx) => (
                 <li
                   key={idx}
-                  className="before:content-['-'] before:pr-1.5 text-sm"
+                  className="relative pl-3.5 before:absolute before:left-0 before:content-['-'] text-sm"
                 >
                   {list}
                 </li>

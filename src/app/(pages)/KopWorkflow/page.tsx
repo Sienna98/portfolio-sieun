@@ -195,7 +195,7 @@ AI 리뷰봇 댓글을 일일이 보는 게 번거롭다는 말에 댓글을 자
               {data.list.map((list, idx) => (
                 <li
                   key={idx}
-                  className="before:content-['-'] before:pr-1.5 text-sm break-keep"
+                  className="relative pl-3.5 before:absolute before:left-0 before:content-['-'] text-sm break-keep"
                 >
                   {list}
                 </li>

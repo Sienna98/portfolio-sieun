@@ -80,7 +80,7 @@ const KopWorkflowPage = () => {
 브랜치가 꼬인다는 말에 git worktree 기반 병렬 구조로 바꿨고(v2),
 AI 리뷰봇 댓글을 일일이 보는 게 번거롭다는 말에 댓글을 자동 수정 / 사용자 확인 / 스킵으로 분류하는 로직을 넣었습니다(v3).
 기획서를 읽고 코드까지 써 주면 좋겠다는 요청은 /analyze와 /build 커맨드가 되었고,
-지금은 사용자가 입력하는 커맨드가 /my, /setup-asana auto, /merge 단 3개입니다.
+지금은 사용자가 입력하는 커맨드가 /my, /setup {"{KEY}"} auto, /merge 단 3개입니다.
 
 프론트오피스 8명의 일일 사용으로 검증한 뒤 버티컬 스쿼드(슬랙 배포봇 · Hybris · Jenkins · 11개 사이트)로 확산했고,
 이후 Core plugin + 팀별 team-pack 구조로 백오피스 · PO/PIMS · WMS까지 넓혀,

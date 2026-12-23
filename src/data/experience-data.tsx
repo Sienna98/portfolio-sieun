@@ -92,7 +92,7 @@ export const ExperienceList: ExperienceCompany[] = [
         ],
         highlights: [
           "커맨드 체인 : /setup → /analyze → /build → /done · 14단계 셀프리뷰(병렬 서브에이전트) · 리뷰봇 댓글 3분류",
-          "Night 모드 : 난이도 1~5 자동 판정 → 등급 1·2만 밤새 MR · 스테이징까지, 모르면 A/B 질문 댓글 후 재개",
+          "Night 모드 : 난이도 1~5 자동 판정 → 등급 1·2만 밤새 MR · 스테이징 · 코드리뷰 요청까지, 모르면 A/B 질문 댓글 후 재개",
           "Asana → Jira 전환 : 트래커 호출을 연산 13개로 추상화해 전환일에 전 스쿼드 동시 이관",
           "Core plugin + 팀별 team-pack : 프론트오피스 → 버티컬 → 백오피스 → PO/PIMS → WMS",
         ],

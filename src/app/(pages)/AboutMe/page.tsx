@@ -40,7 +40,6 @@ const CONTACTS = [
 
 const PARAGRAPHS: React.ReactNode[][] = [
   [
-    "안녕하세요, 프론트엔드 개발자 이시은입니다.",
     <>
       2021년 웹 퍼블리싱으로 시작해 2023년부터 퍼플아이오에서{" "}
       <Mark>코오롱몰(KOLON MALL)</Mark> 프론트엔드를 맡고 있습니다.

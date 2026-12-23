@@ -42,19 +42,6 @@ const FloatingButton = () => {
             </button>
             <button
               className="p-3 bg-white rounded-full shadow"
-              onClick={() =>
-                window.open("https://www.linkedin.com/in/sieunlee98", "_blank")
-              }
-            >
-              <img
-                src="/icons/linkedin.svg"
-                alt="linkedin"
-                width="20"
-                height="20"
-              />
-            </button>
-            <button
-              className="p-3 bg-white rounded-full shadow"
               onClick={() => handleCopyEmail(EMAIL)}
             >
               <img src="/icons/email.svg" alt="email" width="20" height="20" />

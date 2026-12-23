@@ -98,22 +98,6 @@ const DesktopSideBar: React.FC<SideBarProps> = ({ children }) => {
               </button>
               <button
                 className="block px-[5px] py-2 hover:opacity-60 transition"
-                onClick={() =>
-                  window.open(
-                    "https://www.linkedin.com/in/sieunlee98",
-                    "_blank"
-                  )
-                }
-              >
-                <img
-                  src="/icons/linkedin.svg"
-                  alt="linkedin"
-                  width="20"
-                  height="20"
-                />
-              </button>
-              <button
-                className="block px-[5px] py-2 hover:opacity-60 transition"
                 onClick={() => handleCopyEmail(EMAIL)}
               >
                 <img

@@ -36,7 +36,6 @@ const KEYWORDS = [
 const CONTACTS = [
   { label: "GitHub", href: "https://github.com/Sienna98" },
   { label: "Velog", href: "https://velog.io/@tldms0827/posts" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/sieunlee98" },
 ];
 
 const PARAGRAPHS: React.ReactNode[][] = [

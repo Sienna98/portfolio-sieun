@@ -341,7 +341,7 @@ const ExperiencePage = () => {
           </div>
         </div>
       ))}
-      <PageNav className="pb-4" />
+      <PageNav className="md:pb-4" />
     </article>
   );
 };

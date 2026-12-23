@@ -21,7 +21,7 @@ const PageNav = ({ className = "" }: { className?: string }) => {
   return (
     <nav
       aria-label="페이지 이동"
-      className={`w-full flex justify-between items-center gap-4 text-sm pt-6 border-t border-gray-100 ${className}`}
+      className={`w-full flex justify-between items-center gap-4 text-sm pt-6 pb-20 md:pb-0 border-t border-gray-100 ${className}`}
     >
       {prev ? (
         <Link

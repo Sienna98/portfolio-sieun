@@ -44,7 +44,7 @@ const Home = () => {
             initial={{ y: 12, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 1.2, ease: "easeOut" }}
-            className="absolute top-full left-0 mt-4 md:mt-6 lg:mt-8 pl-1 md:pl-2 lg:pl-3 break-keep whitespace-nowrap"
+            className="absolute top-full left-0 md:static mt-4 md:mt-6 lg:mt-8 pl-1 md:pl-2 lg:pl-3 break-keep whitespace-nowrap"
           >
             <p className="hidden md:block md:text-base lg:text-lg text-[#333] leading-snug">
               {INTRO}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 
 const INTRO =
-  "Front-end Developer · 4년의 커머스 프론트엔드, 지금은 AX로 팀을 바꿉니다.";
+  "Front-end Developer · 커머스 4년, 지금은 AX로 팀의 개발 방식을 바꿉니다.";
 
 const LINKS = [
   { label: "About me", href: "/AboutMe" },

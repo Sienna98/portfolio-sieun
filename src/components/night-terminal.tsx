@@ -140,8 +140,10 @@ const NightTerminal = () => {
 
       <div className="text-[#969696] text-xs text-center break-keep leading-5">
         /watch 야간 실행 재구성 — 커맨드 스펙(v3.8.2)의 출력 양식을 그대로
-        옮긴 화면입니다. 이슈 키 · 제목 · MR 번호는 가상이며, 실제 업무 화면은
-        사내 정보라 싣지 않았습니다.
+        옮긴 화면입니다.
+        <br />
+        이슈 키 · 제목 · MR 번호는 가상이며, 실제 업무 화면은 사내 정보라 싣지
+        않았습니다.
       </div>
     </div>
   );

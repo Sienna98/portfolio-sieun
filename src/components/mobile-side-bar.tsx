@@ -1,3 +1,4 @@
+import { useLang } from "./lang-provider";
 import { menuList } from "@/data/side-bar-menu-list";
 import { motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
@@ -12,6 +13,7 @@ const MobileSideBar = ({
   setIsSidebarOpen,
 }: IMobileSideBarProps) => {
   const router = useRouter();
+  const { withLang } = useLang();
   const pathName = usePathname();
   const currentDate = new Date();
 
@@ -52,7 +54,7 @@ const MobileSideBar = ({
                         className="relative z-10 transition-all duration-300 transform"
                         onClick={() => {
                           if (item.type === "router") {
-                            router.push(item.link);
+                            router.push(withLang(item.link));
                             setIsSidebarOpen?.(false);
                           } else {
                             window.open(item.link, "_blank");

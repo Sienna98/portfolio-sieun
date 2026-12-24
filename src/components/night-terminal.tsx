@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLang } from "./lang-provider";
 
 // /watch 야간 실행 재구성 — 커맨드 스펙(v3.8.2)의 출력 양식을 그대로 옮긴 화면.
 // 이슈 키 · 제목 · 링크는 가상이며, 실제 업무 화면은 싣지 않는다.
@@ -57,6 +58,54 @@ const DM_LINES: Line[] = [
   { text: "다음: 리뷰 승인 후 /done SHOP-1203  (QA 요청까지 이어감)", tone: "muted", gap: true },
 ];
 
+const TERMINAL_LINES_EN: Line[] = [
+  { text: "$ /watch", tone: "cmd" },
+  { text: "🏷 Grading 6 issues", tone: "head", gap: true },
+  { cols: ["SHOP-1203", "Update shipping notice on product detail - FE", "Grade 1", "web copy"] },
+  { cols: ["SHOP-1198", "Add display condition to brand page banner - FE", "Grade 2", "web existing feature"] },
+  { cols: ["SHOP-1211", "Add reset button to search filters - FE", "Grade 2", "web new feature"] },
+  { cols: ["SHOP-1207", "Change coupon conditions - BE", "Grade 3", "API existing feature"], tone: "muted" },
+  { cols: ["SHOP-1210", "Redesign My Page order list", "Grade 4", "web new screen"], tone: "muted" },
+  { cols: ["SHOP-1188", "(not enough detail)", "Ungraded", ""], tone: "muted" },
+  { text: "🌙 Auto-run queue (3)", tone: "head", gap: true },
+  { cols: ["1. SHOP-1203", "Update shipping notice on product detail", "Grade 1", "Due 12/05  WEB"] },
+  { cols: ["2. SHOP-1198", "Add display condition to brand page banner", "Grade 2", "Due 12/06  WEB"] },
+  { cols: ["3. SHOP-1211", "Add reset button to search filters", "Grade 2", "Due 12/09  WEB"] },
+  { text: "▶ [1/3] SHOP-1203 — agent started (1/3 running)", tone: "ok", gap: true },
+  { text: "▶ [2/3] SHOP-1198 — agent started (2/3 running)", tone: "ok" },
+  { text: "▶ [3/3] SHOP-1211 — agent started (3/3 running)", tone: "ok" },
+  { text: "📍 SHOP-1203 /setup   [9/9]   Worktree created · setup label added", gap: true },
+  { text: "📍 SHOP-1203 /analyze [6/6]   Work plan · passed 3-step self-check" },
+  { text: "📍 SHOP-1198 /analyze [4/6]   Display condition can be read 2 ways → A/B question to requester", tone: "warn" },
+  { text: "❓ SHOP-1198 — waiting for requester: show it when logged out too? (wf-auto-waiting)", tone: "warn" },
+  { text: "📍 SHOP-1203 /build   [5/6]   Self code review 14/14 passed" },
+  { text: "📍 SHOP-1203 /done    [4/12]  Waiting for AI review (pipeline running, 3 min elapsed)" },
+  { text: "📍 SHOP-1203 /done    [9/12]  Staging deploy ✅ · kop-review 2 findings → 2 fixed" },
+  { text: "📍 SHOP-1203 /done    [12/12] Slack review request sent · wf-auto-end", tone: "ok" },
+  { text: "📍 SHOP-1211 /done    [12/12] Slack review request sent · wf-auto-end", tone: "ok" },
+  { text: "🏷 6 graded (1: 1 · 2: 2 · 3+: 2 · ungraded: 1) → 3 to auto-run, 3 marked as not processed", tone: "head", gap: true },
+  { text: "🌙 3 processed — 2 done · 1 waiting on question · 0 aborted · 58 min total", tone: "head" },
+  { text: "  ✅ SHOP-1203 Shipping notice update — MR !412 · staging ✅ · 19 min", tone: "ok" },
+  { text: "  ✅ SHOP-1211 Search filter reset button — MR !413 · staging ✅ · 31 min", tone: "ok" },
+  { text: "  ❓ SHOP-1198 Banner display condition — waiting for requester (next /watch resumes once answered)", tone: "warn" },
+  { text: "In the morning: check with /my → continue each issue from code review with /done {KEY}", tone: "muted" },
+];
+
+const DM_LINES_EN: Line[] = [
+  { text: "🌙 SHOP-1203 Update shipping notice on product detail — done (awaiting review) · 19 min", tone: "head" },
+  { text: "How I understood it", tone: "head", gap: true },
+  { text: "  Replace the shipping notice copy on product detail per spec v2 (Korean · English)" },
+  { text: "  ⚠️ Assumption: the app webview uses the same component, so no separate app work", tone: "warn" },
+  { text: "Changed: shipping notice constants and translation keys, 2 components", gap: true },
+  { text: "MR: Draft !412   Staging: deployed ✅" },
+  { text: "Checks: lint · build passed · 0 review findings" },
+  { text: "MR code review: kop-review 2 findings → 2 fixed · 0 remaining" },
+  { text: "Code review request: sent on Slack" },
+  { text: "For a person to check", tone: "head", gap: true },
+  { text: "  - English line breaks — check on the staging mobile view" },
+  { text: "Next: after review approval, /done SHOP-1203  (continues to the QA request)", tone: "muted", gap: true },
+];
+
 const TONE: Record<Tone, string> = {
   cmd: "text-[#58CE8F] font-semibold",
   head: "text-white font-semibold",
@@ -93,6 +142,8 @@ const Lines = ({ lines }: { lines: Line[] }) => (
 );
 
 const NightTerminal = () => {
+  const { t } = useLang();
+
   return (
     <div className="w-full flex flex-col gap-3">
       {/* 터미널 — 퇴근 전 /watch 한 줄 → 밤 → 종료 보고 */}
@@ -112,7 +163,7 @@ const NightTerminal = () => {
         </div>
         <div className="overflow-x-auto">
           <div className="px-4 py-3 font-mono text-[11px] md:text-xs leading-5 whitespace-pre min-w-max">
-            <Lines lines={TERMINAL_LINES} />
+            <Lines lines={t(TERMINAL_LINES, TERMINAL_LINES_EN)} />
           </div>
         </div>
       </motion.div>
@@ -129,21 +180,25 @@ const NightTerminal = () => {
             K
           </span>
           <span className="text-white font-semibold">kop-workflow</span>
-          <span>앱 · DM · 06:10</span>
+          <span>{t("앱", "App")} · DM · 06:10</span>
         </div>
         <div className="overflow-x-auto">
           <div className="px-4 py-3 font-mono text-[11px] md:text-xs leading-5 whitespace-pre min-w-max">
-            <Lines lines={DM_LINES} />
+            <Lines lines={t(DM_LINES, DM_LINES_EN)} />
           </div>
         </div>
       </motion.div>
 
       <div className="text-[#969696] text-xs text-center break-keep leading-5">
-        /watch 야간 실행 재구성 — 커맨드 스펙(v3.8.2)의 출력 양식을 그대로
-        옮긴 화면입니다.
+        {t(
+          "/watch 야간 실행 재구성 — 커맨드 스펙(v3.8.2)의 출력 양식을 그대로 옮긴 화면입니다.",
+          "A reconstruction of an overnight /watch run, following the output format in the command spec (v3.8.2).",
+        )}
         <br />
-        이슈 키 · 제목 · MR 번호는 가상이며, 실제 업무 화면은 사내 정보라 싣지
-        않았습니다.
+        {t(
+          "이슈 키 · 제목 · MR 번호는 가상이며, 실제 업무 화면은 사내 정보라 싣지 않았습니다.",
+          "Issue keys, titles and MR numbers are fictional; real work screens are internal and not shown.",
+        )}
       </div>
     </div>
   );

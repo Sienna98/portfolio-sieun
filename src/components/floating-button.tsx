@@ -2,12 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useLang } from "./lang-provider";
+import LangSwitch from "./lang-switch";
 import MobileSideBar from "./mobile-side-bar";
 import { handleCopyEmail } from "@/utils/copyEmail";
 import { EMAIL } from "@/constants/contact";
 
 const FloatingButton = () => {
   const router = useRouter();
+  const { lang, t, withLang } = useLang();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
@@ -42,7 +45,7 @@ const FloatingButton = () => {
             </button>
             <button
               className="p-3 bg-white rounded-full shadow"
-              onClick={() => handleCopyEmail(EMAIL)}
+              onClick={() => handleCopyEmail(EMAIL, lang)}
             >
               <img src="/icons/email.svg" alt="email" width="20" height="20" />
             </button>
@@ -50,22 +53,23 @@ const FloatingButton = () => {
         </>
       ) : (
         <div className="flex flex-col gap-2 fixed bottom-[30px] right-[20px] z-30 cursor-pointer">
+          <LangSwitch />
           <button
             className="p-3 bg-white rounded-full shadow md:hidden"
             onClick={() => setIsSidebarOpen(true)}
           >
-            <img src="/icons/menu.svg" alt="메뉴" width="20" height="20" />
+            <img src="/icons/menu.svg" alt={t("메뉴", "Menu")} width="20" height="20" />
           </button>
           <button
             className=" bg-white rounded-full shadow"
             onClick={() => {
-              router.push("/");
+              router.push(withLang("/"));
               setIsSidebarOpen(false);
             }}
           >
             <img
               src="/icons/home.svg"
-              alt="홈"
+              alt={t("홈", "Home")}
               width="20"
               height="20"
               className="block p-3 w-11 h-11 hover:opacity-60 transition"

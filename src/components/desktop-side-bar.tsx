@@ -1,5 +1,6 @@
 "use client";
 
+import { useLang } from "./lang-provider";
 import { EMAIL } from "@/constants/contact";
 import { menuList } from "@/data/side-bar-menu-list";
 import { handleCopyEmail } from "@/utils/copyEmail";
@@ -12,6 +13,7 @@ interface SideBarProps {
 
 const DesktopSideBar: React.FC<SideBarProps> = ({ children }) => {
   const router = useRouter();
+  const { lang, withLang } = useLang();
   const pathName = usePathname();
   const currentDate = new Date();
 
@@ -45,7 +47,7 @@ const DesktopSideBar: React.FC<SideBarProps> = ({ children }) => {
                           className="relative z-10 transition-all duration-300 transform"
                           onClick={() => {
                             if (item.type === "router") {
-                              router.push(item.link);
+                              router.push(withLang(item.link));
                             } else {
                               window.open(item.link, "_blank");
                             }
@@ -98,7 +100,7 @@ const DesktopSideBar: React.FC<SideBarProps> = ({ children }) => {
               </button>
               <button
                 className="block px-[5px] py-2 hover:opacity-60 transition"
-                onClick={() => handleCopyEmail(EMAIL)}
+                onClick={() => handleCopyEmail(EMAIL, lang)}
               >
                 <img
                   src="/icons/email.svg"

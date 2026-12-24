@@ -5,10 +5,12 @@ import {
   ExperienceList,
   ExperienceStat,
 } from "@/data/experience-data";
+import { ExperienceListEn } from "@/data/en/experience-data";
 import { commonMotion, staggerMotion } from "@/motions/common-motions";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useLang } from "@/components/lang-provider";
 import PageNav from "@/components/page-nav";
 import { useState } from "react";
 
@@ -116,7 +118,7 @@ const HighlightRows = ({ items }: { items: string[] }) => (
   </ul>
 );
 
-const Tag = ({ label }: { label: "문제" | "해결" }) => (
+const Tag = ({ label }: { label: string }) => (
   <span className="inline-block mr-2 shrink-0 text-[11px] font-semibold text-[#2f9a62] bg-[#e4f7ec] rounded px-1.5 py-[1px] align-middle">
     {label}
   </span>
@@ -129,6 +131,7 @@ const ExperienceCard = ({
   item: ExperienceItem;
   itemKey: string;
 }) => {
+  const { t, withLang } = useLang();
   const [open, setOpen] = useState(false);
   const issueCount = item.issues?.length ?? 0;
 
@@ -195,7 +198,7 @@ const ExperienceCard = ({
               aria-controls={`${itemKey}-issues`}
               className="flex items-center gap-1 font-semibold"
             >
-              이슈 해결 {issueCount}건
+              {t(`이슈 해결 ${issueCount}건`, `Issues solved (${issueCount})`)}
               <img
                 src="/icons/arrow-down.svg"
                 alt=""
@@ -219,7 +222,7 @@ const ExperienceCard = ({
             ) : (
               <Link
                 key={idx}
-                href={link.href}
+                href={withLang(link.href)}
                 className="text-[#969696] border-b border-gray-400 break-keep"
               >
                 {link.label}
@@ -245,11 +248,11 @@ const ExperienceCard = ({
               >
                 <div className="font-semibold mb-1">{issue.title}</div>
                 <div className="text-[#444]">
-                  <Tag label="문제" />
+                  <Tag label={t("문제", "Problem")} />
                   {issue.problem}
                 </div>
                 <div className="mt-1 text-[#444]">
-                  <Tag label="해결" />
+                  <Tag label={t("해결", "Solution")} />
                   {issue.solution}
                   {issue.link && (
                     <>
@@ -300,12 +303,15 @@ const ExperienceCard = ({
 };
 
 const ExperiencePage = () => {
+  const { t } = useLang();
+  const experienceList = t(ExperienceList, ExperienceListEn);
+
   return (
     <article className="px-5 pb-5 mb-[60px] md:mb-8 md:px-8 md:pb-8 min-w-[375px]">
-      {ExperienceList.map((company, companyIdx) => (
+      {experienceList.map((company, companyIdx) => (
         <div
           className={`block py-12 md:flex gap-3 ${
-            companyIdx !== ExperienceList.length - 1 ? "border-b" : ""
+            companyIdx !== experienceList.length - 1 ? "border-b" : ""
           }`}
           key={companyIdx}
         >

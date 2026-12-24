@@ -1,10 +1,13 @@
 "use client";
 
+import { useLang } from "@/components/lang-provider";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 
 const INTRO =
   "Front-end Developer · 커머스 4년, 지금은 AX로 팀의 개발 방식을 바꿉니다.";
+const INTRO_EN =
+  "Front-end Developer · 4 years in commerce, now changing how my team builds with AX.";
 
 const LINKS = [
   { label: "About me", href: "/AboutMe" },
@@ -12,6 +15,8 @@ const LINKS = [
 ];
 
 const Home = () => {
+  const { t, withLang } = useLang();
+
   return (
     <MotionConfig reducedMotion="never">
       <div className="relative h-[100dvh] min-w-[375px] overflow-x-hidden p-[15px] md:p-[30px] lg:p-[5vh] figTree">
@@ -47,13 +52,13 @@ const Home = () => {
             className="absolute top-full left-0 md:static mt-4 md:mt-6 lg:mt-8 pl-1 md:pl-2 lg:pl-3 break-keep whitespace-nowrap"
           >
             <p className="hidden md:block md:text-base lg:text-lg text-[#333] leading-snug">
-              {INTRO}
+              {t(INTRO, INTRO_EN)}
             </p>
             <div className="md:hidden flex gap-4 text-[13px] font-semibold text-[#555]">
               {LINKS.map((l) => (
                 <Link
                   key={l.href}
-                  href={l.href}
+                  href={withLang(l.href)}
                   className="hover:opacity-60 transition"
                 >
                   {l.label} →

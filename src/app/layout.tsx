@@ -3,6 +3,8 @@ import { Figtree } from "next/font/google";
 
 import DesktopSideBar from "@/components/desktop-side-bar";
 import FloatingButton from "@/components/floating-button";
+import LangProvider from "@/components/lang-provider";
+import LangFlashGuard from "@/components/lang-flash-guard";
 import MotionProvider from "@/components/motion-provider";
 import { ToastContainer } from "react-toastify";
 import "../styles/globals.css";
@@ -36,11 +38,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
+      <head>
+        <LangFlashGuard />
+      </head>
       <body className={`${figTree.className}`}>
         <MotionProvider>
-          <DesktopSideBar>{children}</DesktopSideBar>
-          <FloatingButton />
+          <LangProvider>
+            <DesktopSideBar>{children}</DesktopSideBar>
+            <FloatingButton />
+          </LangProvider>
         </MotionProvider>
         <ToastContainer />
       </body>
